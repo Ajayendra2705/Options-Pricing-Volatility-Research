@@ -41,16 +41,16 @@ The variance risk premium is visible in the quotes, and it is *not* exploitable:
 Full report: [`results/report.html`](results/report.html) — single page, self-contained, generated from `results/*.json`.
 <!-- /AUTO:METRICS -->
 
-## What this actually is
+## Design
 
-A falsification exercise, not a strategy pitch. The pipeline is built so the
-negative result is *believable*:
+The goal was to test whether the premium can be harvested, and to make a negative
+answer trustworthy:
 
 - **The surface is arbitrage-free by construction**, not by assertion — SVI slices
   fitted under Durrleman (butterfly) and calendar constraints, then the *interpolated*
   surface re-checked numerically, with an independent Breeden–Litzenberger density
   detector as a second opinion.
-- **The backtest's PnL is explained, not just reported** — every dollar decomposes
+- **The backtest's PnL is fully attributed.** every dollar decomposes
   into δ/Γ/θ/vega/vanna/volga/ρ plus exact ledger terms (hedge holding PnL, cash
   financing), so the residual is provably pure Taylor error and is measured on real
   data.
